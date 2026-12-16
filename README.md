@@ -21,6 +21,8 @@
 
 ## Yurak v2 — web app (December 2026)
 
+**Live:** https://yurak-three.vercel.app
+
 The product now lives in [`web/`](web/): a Next.js site that runs the model **in the browser**, so answers never leave the phone.
 
 - **New data:** CDC NHANES 1999–2018 linked to death records through 2019 (11 225 adults aged 40–79 with 10-year follow-up; 30 813 adults with an HbA1c test).
