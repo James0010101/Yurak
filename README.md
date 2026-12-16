@@ -21,7 +21,7 @@
 
 ## Yurak v2 — web app (December 2026)
 
-**Live:** https://yurak-three.vercel.app
+**Live:** https://yurak-uz.vercel.app
 
 The product now lives in [`web/`](web/): a Next.js site that runs the model **in the browser**, so answers never leave the phone.
 
