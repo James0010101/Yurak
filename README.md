@@ -19,6 +19,25 @@
 
 ---
 
+## Yurak v2 — web app (December 2026)
+
+The product now lives in [`web/`](web/): a Next.js site that runs the model **in the browser**, so answers never leave the phone.
+
+- **New data:** CDC NHANES 1999–2018 linked to death records through 2019 (11 225 adults aged 40–79 with 10-year follow-up; 30 813 adults with an HbA1c test).
+- **New targets:** 10-year risk of death from heart disease or stroke, and undiagnosed diabetes now.
+- **Recalibrated for Uzbekistan** with WHO Global Health Estimates (cardiovascular mortality by age and sex) and WHO/NCD-RisC risk-factor means.
+- **The neural network now matches or beats the references** (5-fold CV, ROC-AUC; numbers from `models/v2/cv_metrics.json`):
+
+| Task | Neural net | Logistic regression | D'Agostino 2008 (BMI) | Age only |
+|:---|:---:|:---:|:---:|:---:|
+| 10-year cardiovascular death | **0.785** | 0.784 | 0.778 | 0.747 |
+| Undiagnosed diabetes | **0.772** | 0.770 | — | 0.655 |
+
+Pipeline: `ml/` · Model: `models/v2/` · Plan and rules: [`docs/MASTER_PROMPT.md`](docs/MASTER_PROMPT.md).
+The Streamlit app below is version 1 (Framingham) and stays online until the new site replaces it.
+
+---
+
 ## What It Does
 
 **Yurak** ("heart" in Uzbek) predicts **10-year coronary heart disease risk** and screens for **diabetes** using a multi-task neural network built entirely in NumPy — no sklearn, no PyTorch, no TensorFlow. Every weight, gradient, and activation is computed from first principles.

@@ -20,3 +20,5 @@ screen.png
 !models/*.npz
 !data/*.npz
 promo/
+data/raw/
+data/nhanes_model_table.csv

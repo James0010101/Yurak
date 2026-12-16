@@ -1,0 +1,831 @@
+{
+  "created": "2026-12-16",
+  "data": "NHANES 1999–2018 + NCHS Linked Mortality 2019",
+  "split": {
+    "train": 26181,
+    "val": 5555,
+    "test": 5540
+  },
+  "cvd10": {
+    "neural_net": {
+      "n": 1670,
+      "events": 40,
+      "auc": 0.7508,
+      "auc_ci95": [
+        0.6712,
+        0.8255
+      ],
+      "brier": 0.02273,
+      "mean_pred": 0.0253,
+      "observed": 0.024,
+      "calibration_deciles": [
+        {
+          "pred": 0.0012,
+          "obs": 0.0
+        },
+        {
+          "pred": 0.0026,
+          "obs": 0.006
+        },
+        {
+          "pred": 0.0045,
+          "obs": 0.012
+        },
+        {
+          "pred": 0.007,
+          "obs": 0.012
+        },
+        {
+          "pred": 0.0103,
+          "obs": 0.018
+        },
+        {
+          "pred": 0.0155,
+          "obs": 0.012
+        },
+        {
+          "pred": 0.0229,
+          "obs": 0.018
+        },
+        {
+          "pred": 0.0341,
+          "obs": 0.0299
+        },
+        {
+          "pred": 0.0531,
+          "obs": 0.0539
+        },
+        {
+          "pred": 0.1016,
+          "obs": 0.0778
+        }
+      ],
+      "auc_diff_vs_ref_ci95": [
+        -0.004,
+        0.0558
+      ]
+    },
+    "logistic_regression": {
+      "n": 1670,
+      "events": 40,
+      "auc": 0.7253,
+      "auc_ci95": [
+        0.6404,
+        0.8025
+      ],
+      "brier": 0.02296,
+      "mean_pred": 0.0245,
+      "observed": 0.024,
+      "calibration_deciles": [
+        {
+          "pred": 0.0017,
+          "obs": 0.006
+        },
+        {
+          "pred": 0.0032,
+          "obs": 0.0
+        },
+        {
+          "pred": 0.005,
+          "obs": 0.018
+        },
+        {
+          "pred": 0.0075,
+          "obs": 0.012
+        },
+        {
+          "pred": 0.0106,
+          "obs": 0.024
+        },
+        {
+          "pred": 0.0146,
+          "obs": 0.006
+        },
+        {
+          "pred": 0.0217,
+          "obs": 0.024
+        },
+        {
+          "pred": 0.0311,
+          "obs": 0.0299
+        },
+        {
+          "pred": 0.0479,
+          "obs": 0.0479
+        },
+        {
+          "pred": 0.1021,
+          "obs": 0.0719
+        }
+      ]
+    },
+    "neural_net_without_labs": {
+      "n": 1670,
+      "events": 40,
+      "auc": 0.7435,
+      "auc_ci95": [
+        0.6582,
+        0.819
+      ],
+      "brier": 0.02278,
+      "mean_pred": 0.0276,
+      "observed": 0.024,
+      "calibration_deciles": [
+        {
+          "pred": 0.0016,
+          "obs": 0.0
+        },
+        {
+          "pred": 0.0035,
+          "obs": 0.006
+        },
+        {
+          "pred": 0.0059,
+          "obs": 0.024
+        },
+        {
+          "pred": 0.0088,
+          "obs": 0.0
+        },
+        {
+          "pred": 0.013,
+          "obs": 0.018
+        },
+        {
+          "pred": 0.0183,
+          "obs": 0.012
+        },
+        {
+          "pred": 0.0262,
+          "obs": 0.018
+        },
+        {
+          "pred": 0.0374,
+          "obs": 0.0299
+        },
+        {
+          "pred": 0.0571,
+          "obs": 0.0479
+        },
+        {
+          "pred": 0.1042,
+          "obs": 0.0838
+        }
+      ],
+      "auc_diff_vs_ref_ci95": [
+        -0.002,
+        0.0406
+      ]
+    },
+    "logistic_regression_without_labs": {
+      "n": 1670,
+      "events": 40,
+      "auc": 0.7245,
+      "auc_ci95": [
+        0.6378,
+        0.8029
+      ],
+      "brier": 0.02299,
+      "mean_pred": 0.0223,
+      "observed": 0.024,
+      "calibration_deciles": [
+        {
+          "pred": 0.0016,
+          "obs": 0.006
+        },
+        {
+          "pred": 0.0029,
+          "obs": 0.006
+        },
+        {
+          "pred": 0.0045,
+          "obs": 0.012
+        },
+        {
+          "pred": 0.0067,
+          "obs": 0.012
+        },
+        {
+          "pred": 0.0095,
+          "obs": 0.012
+        },
+        {
+          "pred": 0.0132,
+          "obs": 0.018
+        },
+        {
+          "pred": 0.0194,
+          "obs": 0.0299
+        },
+        {
+          "pred": 0.028,
+          "obs": 0.0299
+        },
+        {
+          "pred": 0.0434,
+          "obs": 0.0359
+        },
+        {
+          "pred": 0.0942,
+          "obs": 0.0778
+        }
+      ]
+    },
+    "dagostino_2008_lab": {
+      "n": 1591,
+      "events": 35,
+      "auc": 0.7016,
+      "auc_ci95": [
+        0.6102,
+        0.7807
+      ],
+      "brier": 0.05158,
+      "mean_pred": 0.151,
+      "observed": 0.022,
+      "calibration_deciles": [
+        {
+          "pred": 0.0213,
+          "obs": 0.0063
+        },
+        {
+          "pred": 0.0401,
+          "obs": 0.0
+        },
+        {
+          "pred": 0.0555,
+          "obs": 0.0063
+        },
+        {
+          "pred": 0.0743,
+          "obs": 0.0316
+        },
+        {
+          "pred": 0.0953,
+          "obs": 0.0126
+        },
+        {
+          "pred": 0.122,
+          "obs": 0.0063
+        },
+        {
+          "pred": 0.1559,
+          "obs": 0.0253
+        },
+        {
+          "pred": 0.2064,
+          "obs": 0.0314
+        },
+        {
+          "pred": 0.2769,
+          "obs": 0.0503
+        },
+        {
+          "pred": 0.4607,
+          "obs": 0.05
+        }
+      ],
+      "note": "Total CVD events (not CVD death); ranking only, compare AUC"
+    },
+    "neural_net_same_rows_as_dagostino": {
+      "n": 1591,
+      "events": 35,
+      "auc": 0.7435,
+      "auc_ci95": [
+        0.6555,
+        0.8164
+      ],
+      "brier": 0.02101,
+      "mean_pred": 0.0251,
+      "observed": 0.022,
+      "calibration_deciles": [
+        {
+          "pred": 0.0011,
+          "obs": 0.0
+        },
+        {
+          "pred": 0.0026,
+          "obs": 0.0063
+        },
+        {
+          "pred": 0.0045,
+          "obs": 0.0125
+        },
+        {
+          "pred": 0.0068,
+          "obs": 0.0063
+        },
+        {
+          "pred": 0.01,
+          "obs": 0.0252
+        },
+        {
+          "pred": 0.0151,
+          "obs": 0.0063
+        },
+        {
+          "pred": 0.0226,
+          "obs": 0.0189
+        },
+        {
+          "pred": 0.0341,
+          "obs": 0.0252
+        },
+        {
+          "pred": 0.0531,
+          "obs": 0.0503
+        },
+        {
+          "pred": 0.1006,
+          "obs": 0.0688
+        }
+      ],
+      "auc_diff_vs_ref_ci95": [
+        -0.0083,
+        0.0935
+      ]
+    },
+    "dagostino_2008_bmi": {
+      "n": 1670,
+      "events": 40,
+      "auc": 0.6969,
+      "auc_ci95": [
+        0.6091,
+        0.7765
+      ],
+      "brier": 0.06483,
+      "mean_pred": 0.1783,
+      "observed": 0.024,
+      "calibration_deciles": [
+        {
+          "pred": 0.025,
+          "obs": 0.006
+        },
+        {
+          "pred": 0.0459,
+          "obs": 0.006
+        },
+        {
+          "pred": 0.066,
+          "obs": 0.024
+        },
+        {
+          "pred": 0.088,
+          "obs": 0.006
+        },
+        {
+          "pred": 0.1168,
+          "obs": 0.012
+        },
+        {
+          "pred": 0.1501,
+          "obs": 0.018
+        },
+        {
+          "pred": 0.1908,
+          "obs": 0.024
+        },
+        {
+          "pred": 0.2454,
+          "obs": 0.0299
+        },
+        {
+          "pred": 0.3308,
+          "obs": 0.0539
+        },
+        {
+          "pred": 0.5244,
+          "obs": 0.0599
+        }
+      ]
+    },
+    "neural_net_vs_dagostino_bmi": {
+      "auc_diff_ci95": [
+        0.013,
+        0.0809
+      ]
+    }
+  },
+  "undx_diab": {
+    "neural_net": {
+      "n": 4570,
+      "events": 254,
+      "auc": 0.7256,
+      "auc_ci95": [
+        0.6943,
+        0.7556
+      ],
+      "brier": 0.05064,
+      "mean_pred": 0.0542,
+      "observed": 0.0556,
+      "calibration_deciles": [
+        {
+          "pred": 0.0024,
+          "obs": 0.0109
+        },
+        {
+          "pred": 0.0065,
+          "obs": 0.0066
+        },
+        {
+          "pred": 0.0125,
+          "obs": 0.0131
+        },
+        {
+          "pred": 0.0203,
+          "obs": 0.035
+        },
+        {
+          "pred": 0.0301,
+          "obs": 0.0438
+        },
+        {
+          "pred": 0.0425,
+          "obs": 0.0635
+        },
+        {
+          "pred": 0.0595,
+          "obs": 0.0613
+        },
+        {
+          "pred": 0.0814,
+          "obs": 0.07
+        },
+        {
+          "pred": 0.1128,
+          "obs": 0.0919
+        },
+        {
+          "pred": 0.1736,
+          "obs": 0.1597
+        }
+      ],
+      "auc_diff_vs_ref_ci95": [
+        -0.0059,
+        0.0085
+      ]
+    },
+    "logistic_regression": {
+      "n": 4570,
+      "events": 254,
+      "auc": 0.7247,
+      "auc_ci95": [
+        0.6939,
+        0.7561
+      ],
+      "brier": 0.05071,
+      "mean_pred": 0.0485,
+      "observed": 0.0556,
+      "calibration_deciles": [
+        {
+          "pred": 0.0043,
+          "obs": 0.0153
+        },
+        {
+          "pred": 0.0087,
+          "obs": 0.0066
+        },
+        {
+          "pred": 0.0135,
+          "obs": 0.0219
+        },
+        {
+          "pred": 0.0192,
+          "obs": 0.0131
+        },
+        {
+          "pred": 0.0259,
+          "obs": 0.0547
+        },
+        {
+          "pred": 0.0344,
+          "obs": 0.0635
+        },
+        {
+          "pred": 0.0465,
+          "obs": 0.0613
+        },
+        {
+          "pred": 0.0638,
+          "obs": 0.0678
+        },
+        {
+          "pred": 0.091,
+          "obs": 0.0897
+        },
+        {
+          "pred": 0.1774,
+          "obs": 0.1619
+        }
+      ]
+    },
+    "neural_net_without_labs": {
+      "n": 4570,
+      "events": 254,
+      "auc": 0.7111,
+      "auc_ci95": [
+        0.6771,
+        0.7424
+      ],
+      "brier": 0.05088,
+      "mean_pred": 0.0533,
+      "observed": 0.0556,
+      "calibration_deciles": [
+        {
+          "pred": 0.0033,
+          "obs": 0.0131
+        },
+        {
+          "pred": 0.008,
+          "obs": 0.0022
+        },
+        {
+          "pred": 0.0142,
+          "obs": 0.0306
+        },
+        {
+          "pred": 0.022,
+          "obs": 0.0372
+        },
+        {
+          "pred": 0.0316,
+          "obs": 0.0438
+        },
+        {
+          "pred": 0.0443,
+          "obs": 0.0525
+        },
+        {
+          "pred": 0.0592,
+          "obs": 0.0481
+        },
+        {
+          "pred": 0.0787,
+          "obs": 0.0788
+        },
+        {
+          "pred": 0.1077,
+          "obs": 0.1116
+        },
+        {
+          "pred": 0.1638,
+          "obs": 0.1379
+        }
+      ],
+      "auc_diff_vs_ref_ci95": [
+        -0.0038,
+        0.0085
+      ]
+    },
+    "logistic_regression_without_labs": {
+      "n": 4570,
+      "events": 254,
+      "auc": 0.7086,
+      "auc_ci95": [
+        0.6742,
+        0.7401
+      ],
+      "brier": 0.05096,
+      "mean_pred": 0.0584,
+      "observed": 0.0556,
+      "calibration_deciles": [
+        {
+          "pred": 0.0089,
+          "obs": 0.0109
+        },
+        {
+          "pred": 0.0149,
+          "obs": 0.0066
+        },
+        {
+          "pred": 0.0205,
+          "obs": 0.0328
+        },
+        {
+          "pred": 0.027,
+          "obs": 0.0306
+        },
+        {
+          "pred": 0.0347,
+          "obs": 0.0525
+        },
+        {
+          "pred": 0.0448,
+          "obs": 0.0525
+        },
+        {
+          "pred": 0.0574,
+          "obs": 0.0372
+        },
+        {
+          "pred": 0.0758,
+          "obs": 0.0832
+        },
+        {
+          "pred": 0.1054,
+          "obs": 0.1007
+        },
+        {
+          "pred": 0.1947,
+          "obs": 0.1488
+        }
+      ]
+    }
+  },
+  "recalibration_uzbekistan": {
+    "method": "k = (WHO GHE CVD mortality UZ/US) / HR(risk factors UZ vs US); risk_uz = 1-exp(k*ln(1-p))",
+    "uz_years": [
+      2019,
+      2022,
+      2023
+    ],
+    "us_years": [
+      2000,
+      2018
+    ],
+    "risk_factor_deltas_note": "WHO GHO/NCD-RisC adult means, latest year <= 2023",
+    "table": {
+      "male": [
+        {
+          "age_from": 40,
+          "k": 1.23
+        },
+        {
+          "age_from": 45,
+          "k": 1.277
+        },
+        {
+          "age_from": 50,
+          "k": 1.482
+        },
+        {
+          "age_from": 55,
+          "k": 1.79
+        },
+        {
+          "age_from": 60,
+          "k": 2.073
+        },
+        {
+          "age_from": 65,
+          "k": 1.923
+        },
+        {
+          "age_from": 70,
+          "k": 2.126
+        },
+        {
+          "age_from": 75,
+          "k": 2.501
+        }
+      ],
+      "female": [
+        {
+          "age_from": 40,
+          "k": 1.224
+        },
+        {
+          "age_from": 45,
+          "k": 1.386
+        },
+        {
+          "age_from": 50,
+          "k": 1.668
+        },
+        {
+          "age_from": 55,
+          "k": 2.056
+        },
+        {
+          "age_from": 60,
+          "k": 2.579
+        },
+        {
+          "age_from": 65,
+          "k": 2.873
+        },
+        {
+          "age_from": 70,
+          "k": 2.889
+        },
+        {
+          "age_from": 75,
+          "k": 2.969
+        }
+      ]
+    },
+    "details": [
+      {
+        "sex": "male",
+        "age_from": 40,
+        "mortality_ratio_uz_us": 1.587,
+        "risk_factor_hr": 1.291,
+        "k": 1.23
+      },
+      {
+        "sex": "male",
+        "age_from": 45,
+        "mortality_ratio_uz_us": 1.661,
+        "risk_factor_hr": 1.3,
+        "k": 1.277
+      },
+      {
+        "sex": "male",
+        "age_from": 50,
+        "mortality_ratio_uz_us": 1.949,
+        "risk_factor_hr": 1.316,
+        "k": 1.482
+      },
+      {
+        "sex": "male",
+        "age_from": 55,
+        "mortality_ratio_uz_us": 2.327,
+        "risk_factor_hr": 1.3,
+        "k": 1.79
+      },
+      {
+        "sex": "male",
+        "age_from": 60,
+        "mortality_ratio_uz_us": 2.699,
+        "risk_factor_hr": 1.302,
+        "k": 2.073
+      },
+      {
+        "sex": "male",
+        "age_from": 65,
+        "mortality_ratio_uz_us": 2.45,
+        "risk_factor_hr": 1.274,
+        "k": 1.923
+      },
+      {
+        "sex": "male",
+        "age_from": 70,
+        "mortality_ratio_uz_us": 2.649,
+        "risk_factor_hr": 1.246,
+        "k": 2.126
+      },
+      {
+        "sex": "male",
+        "age_from": 75,
+        "mortality_ratio_uz_us": 3.058,
+        "risk_factor_hr": 1.223,
+        "k": 2.501
+      },
+      {
+        "sex": "female",
+        "age_from": 40,
+        "mortality_ratio_uz_us": 1.493,
+        "risk_factor_hr": 1.219,
+        "k": 1.224
+      },
+      {
+        "sex": "female",
+        "age_from": 45,
+        "mortality_ratio_uz_us": 1.71,
+        "risk_factor_hr": 1.234,
+        "k": 1.386
+      },
+      {
+        "sex": "female",
+        "age_from": 50,
+        "mortality_ratio_uz_us": 2.072,
+        "risk_factor_hr": 1.242,
+        "k": 1.668
+      },
+      {
+        "sex": "female",
+        "age_from": 55,
+        "mortality_ratio_uz_us": 2.622,
+        "risk_factor_hr": 1.275,
+        "k": 2.056
+      },
+      {
+        "sex": "female",
+        "age_from": 60,
+        "mortality_ratio_uz_us": 3.292,
+        "risk_factor_hr": 1.277,
+        "k": 2.579
+      },
+      {
+        "sex": "female",
+        "age_from": 65,
+        "mortality_ratio_uz_us": 3.622,
+        "risk_factor_hr": 1.261,
+        "k": 2.873
+      },
+      {
+        "sex": "female",
+        "age_from": 70,
+        "mortality_ratio_uz_us": 3.563,
+        "risk_factor_hr": 1.233,
+        "k": 2.889
+      },
+      {
+        "sex": "female",
+        "age_from": 75,
+        "mortality_ratio_uz_us": 3.557,
+        "risk_factor_hr": 1.198,
+        "k": 2.969
+      }
+    ]
+  }
+}

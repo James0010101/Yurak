@@ -1,0 +1,85 @@
+{
+  "cvd10": {
+    "n": 11225,
+    "events": 305,
+    "neural_net": {
+      "auc": 0.7845,
+      "auc_ci95": [
+        0.757,
+        0.8103
+      ]
+    },
+    "logistic_regression": {
+      "auc": 0.7837,
+      "auc_ci95": [
+        0.7546,
+        0.8096
+      ]
+    },
+    "age_only": {
+      "auc": 0.7467,
+      "auc_ci95": [
+        0.716,
+        0.7742
+      ]
+    },
+    "neural_net_without_labs": {
+      "auc": 0.7828,
+      "auc_ci95": [
+        0.7555,
+        0.8102
+      ]
+    },
+    "logistic_regression_without_labs": {
+      "auc": 0.7818,
+      "auc_ci95": [
+        0.7531,
+        0.8083
+      ]
+    },
+    "dagostino_2008_bmi": {
+      "auc": 0.7777,
+      "auc_ci95": [
+        0.7514,
+        0.802
+      ]
+    },
+    "nn_minus_lr_auc_ci95": [
+      -0.0087,
+      0.0119
+    ],
+    "nn_nolab_minus_dagostino_bmi_ci95": [
+      -0.0084,
+      0.0185
+    ]
+  },
+  "undx_diab": {
+    "n": 30813,
+    "events": 1651,
+    "neural_net": {
+      "auc": 0.7724,
+      "auc_ci95": [
+        0.762,
+        0.7813
+      ]
+    },
+    "logistic_regression": {
+      "auc": 0.7696,
+      "auc_ci95": [
+        0.758,
+        0.7786
+      ]
+    },
+    "age_only": {
+      "auc": 0.655,
+      "auc_ci95": [
+        0.6414,
+        0.6673
+      ]
+    },
+    "nn_minus_lr_auc_ci95": [
+      0.0003,
+      0.0055
+    ]
+  }
+}

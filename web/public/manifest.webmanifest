@@ -1,0 +1,9 @@
+{
+  "name": "Yurak — yurak tekshiruvi",
+  "short_name": "Yurak",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2ece1",
+  "theme_color": "#a6261c",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
