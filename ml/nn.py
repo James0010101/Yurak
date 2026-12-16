@@ -115,7 +115,8 @@ def fit(X_tr, Y_tr, M_tr, X_va, Y_va, M_va, seed, epochs=300, batch=256, patienc
         head_w=None, augment=None, **kw):
     """Обучение с ранней остановкой по сумме валидационных потерь. Возвращает лучшую сеть."""
     import copy
-    head_w = head_w or {"cvd10": 1.0, "undx_diab": 1.0}
+    head_w = head_w or {h: 1.0 for h in Y_tr}
+    kw.setdefault("heads", tuple(Y_tr))
     net = MaskedMultiTaskNet(X_tr.shape[1], seed=seed, **kw)
     rng = np.random.default_rng(seed + 1000)
     best, best_loss, wait = None, np.inf, 0

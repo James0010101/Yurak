@@ -25,15 +25,18 @@
 
 The product now lives in [`web/`](web/): a Next.js site that runs the model **in the browser**, so answers never leave the phone.
 
-- **New data:** CDC NHANES 1999–2018 linked to death records through 2019 (11 225 adults aged 40–79 with 10-year follow-up; 30 813 adults with an HbA1c test).
-- **New targets:** 10-year risk of death from heart disease or stroke, and undiagnosed diabetes now.
+- **For everyone 18+:** people under 40 get a heart health score on the AHA Life's Essential 8 scale (activity, nicotine, sleep, weight, cholesterol, blood sugar, blood pressure) instead of a 10-year risk that is almost always low at that age.
+- **Data:** CDC NHANES 1999–2018 linked to death records through 2019 (11 225 adults aged 40–79 with 10-year follow-up; 38 878 adults aged 20–79 with an HbA1c or glucose test).
+- **Three targets:** 10-year risk of death from heart disease or stroke; undiagnosed diabetes; undiagnosed prediabetes or diabetes.
 - **Recalibrated for Uzbekistan** with WHO Global Health Estimates (cardiovascular mortality by age and sex) and WHO/NCD-RisC risk-factor means.
-- **The neural network now matches or beats the references** (5-fold CV, ROC-AUC; numbers from `models/v2/cv_metrics.json`):
+- **Also on the site:** blood pressure category (ESC 2024), when to get checked, a Learn section (heart attack and stroke signs, how to measure blood pressure), history saved only on the device, offline mode.
+- **Quality** (5-fold CV, ROC-AUC; numbers from `models/v2/cv_metrics.json`):
 
 | Task | Neural net | Logistic regression | D'Agostino 2008 (BMI) | Age only |
 |:---|:---:|:---:|:---:|:---:|
-| 10-year cardiovascular death | **0.785** | 0.784 | 0.778 | 0.747 |
-| Undiagnosed diabetes | **0.772** | 0.770 | — | 0.655 |
+| 10-year cardiovascular death | **0.786** | 0.779 | 0.778 | 0.747 |
+| Undiagnosed diabetes | **0.806** | 0.803 | — | 0.709 |
+| Undiagnosed prediabetes or diabetes | **0.752** | 0.749 | — | 0.703 |
 
 Pipeline: `ml/` · Model: `models/v2/` · Plan and rules: [`docs/MASTER_PROMPT.md`](docs/MASTER_PROMPT.md).
 The Streamlit app below is version 1 (Framingham) and stays online until the new site replaces it.

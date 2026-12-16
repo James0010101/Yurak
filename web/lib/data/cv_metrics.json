@@ -3,17 +3,17 @@
     "n": 11225,
     "events": 305,
     "neural_net": {
-      "auc": 0.7845,
+      "auc": 0.7857,
       "auc_ci95": [
-        0.757,
-        0.8103
+        0.7596,
+        0.8116
       ]
     },
     "logistic_regression": {
-      "auc": 0.7837,
+      "auc": 0.7789,
       "auc_ci95": [
-        0.7546,
-        0.8096
+        0.7525,
+        0.805
       ]
     },
     "age_only": {
@@ -24,17 +24,17 @@
       ]
     },
     "neural_net_without_labs": {
-      "auc": 0.7828,
+      "auc": 0.7844,
       "auc_ci95": [
-        0.7555,
-        0.8102
+        0.757,
+        0.8105
       ]
     },
     "logistic_regression_without_labs": {
-      "auc": 0.7818,
+      "auc": 0.7822,
       "auc_ci95": [
-        0.7531,
-        0.8083
+        0.7549,
+        0.808
       ]
     },
     "dagostino_2008_bmi": {
@@ -45,41 +45,82 @@
       ]
     },
     "nn_minus_lr_auc_ci95": [
-      -0.0087,
-      0.0119
+      -0.0035,
+      0.0163
     ],
     "nn_nolab_minus_dagostino_bmi_ci95": [
-      -0.0084,
-      0.0185
+      -0.0045,
+      0.0188
     ]
   },
   "undx_diab": {
-    "n": 30813,
-    "events": 1651,
+    "n": 38878,
+    "events": 1709,
     "neural_net": {
-      "auc": 0.7724,
+      "auc": 0.8061,
       "auc_ci95": [
-        0.762,
-        0.7813
+        0.7965,
+        0.8156
       ]
     },
     "logistic_regression": {
-      "auc": 0.7696,
+      "auc": 0.803,
       "auc_ci95": [
-        0.758,
-        0.7786
+        0.7933,
+        0.8127
       ]
     },
     "age_only": {
-      "auc": 0.655,
+      "auc": 0.709,
       "auc_ci95": [
-        0.6414,
-        0.6673
+        0.6984,
+        0.7196
       ]
     },
     "nn_minus_lr_auc_ci95": [
-      0.0003,
-      0.0055
-    ]
+      0.0006,
+      0.0059
+    ],
+    "age_20_39": {
+      "n": 15739,
+      "events": 198,
+      "neural_net_auc": 0.8352,
+      "logistic_regression_auc": 0.8258
+    }
+  },
+  "dysgly": {
+    "n": 38878,
+    "events": 14824,
+    "neural_net": {
+      "auc": 0.7524,
+      "auc_ci95": [
+        0.7474,
+        0.7572
+      ]
+    },
+    "logistic_regression": {
+      "auc": 0.7488,
+      "auc_ci95": [
+        0.7437,
+        0.7534
+      ]
+    },
+    "age_only": {
+      "auc": 0.7034,
+      "auc_ci95": [
+        0.698,
+        0.7087
+      ]
+    },
+    "nn_minus_lr_auc_ci95": [
+      0.0029,
+      0.0045
+    ],
+    "age_20_39": {
+      "n": 15739,
+      "events": 3236,
+      "neural_net_auc": 0.7127,
+      "logistic_regression_auc": 0.7073
+    }
   }
 }

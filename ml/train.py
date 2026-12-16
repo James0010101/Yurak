@@ -3,7 +3,7 @@ ml/train.py — обучение модели Yurak v2 и честное сра�
 
 Что делает:
 1. Делит людей NHANES на train/val/test (70/15/15, фиксированный seed).
-2. Обучает ансамбль из 5 нейросетей (ml/nn.py) с двумя головами.
+2. Обучает ансамбль из 5 нейросетей (ml/nn.py) с тремя головами (ССЗ, диабет, преддиабет).
    Чтобы сеть умела работать без анализов, при обучении случайно «скрывает»
    холестерин, HDL, талию и семейный анамнез (как будто человек их не знает).
 3. Обучает логистическую регрессию на тех же признаках (базовая линия).
@@ -36,7 +36,7 @@ from core.clinical import calculate_dagostino_risk, calculate_dagostino_risk_bmi
 
 OUT_DIR = ROOT / "models" / "v2"
 SEEDS = [11, 22, 33, 44, 55]
-HEADS = ["cvd10", "undx_diab"]
+HEADS = ["cvd10", "undx_diab", "dysgly"]
 
 # Непрерывные признаки, которые стандартизуются; у необязательных есть флаг «известно»
 CONT = ["age", "sbp", "dbp", "bmi", "tc", "hdl", "waist"]
@@ -228,7 +228,7 @@ def main() -> None:
     nets = []
     for s in SEEDS:
         net, ep = fit(Xtr, Ytr, Mtr, Xva, Yva, Mva, seed=s, augment=hide_optional,
-                      head_w={"cvd10": 2.0, "undx_diab": 1.0})
+                      head_w={"cvd10": 2.0, "undx_diab": 1.0, "dysgly": 0.5})
         print(f"  сеть seed={s}: {ep} эпох")
         nets.append(net)
 
@@ -279,12 +279,13 @@ def main() -> None:
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     model = {
-        "version": "2.0.0", "created": str(date.today()),
+        "version": "2.1.0", "created": str(date.today()),
         "features": FEATURES, "continuous": CONT, "optional": OPTIONAL, "stats": stats,
         "units": {"sbp": "mmHg", "dbp": "mmHg", "bmi": "kg/m2", "tc": "mg/dL", "hdl": "mg/dL", "waist": "cm", "age": "years"},
         "heads": {"cvd10": "10-year risk of death from cardiovascular disease (heart disease or stroke)",
-                  "undx_diab": "Probability of undiagnosed diabetes now (HbA1c >= 6.5% or fasting glucose >= 7.0 mmol/L)"},
-        "age_range": {"cvd10": [40, 79], "undx_diab": [30, 79]},
+                  "undx_diab": "Probability of undiagnosed diabetes now (HbA1c >= 6.5% or fasting glucose >= 7.0 mmol/L)",
+                  "dysgly": "Probability of undiagnosed prediabetes or diabetes now (HbA1c >= 5.7% or fasting glucose >= 5.6 mmol/L)"},
+        "age_range": {"cvd10": [40, 79], "undx_diab": [20, 79], "dysgly": [20, 79]},
         "activation": "swish", "ensemble": "mean of logits",
         "nets": [n.to_dict() for n in nets],
         "recalibration": {"table": recal["table"]},
@@ -297,7 +298,7 @@ def main() -> None:
     for i in range(0, len(te), max(1, len(te) // 25))[:25]:
         x = Xte[i:i + 1]
         p = ensemble_predict(nets, x)
-        golden.append({"x": x[0].round(10).tolist(), "cvd10": float(p["cvd10"][0]), "undx_diab": float(p["undx_diab"][0])})
+        golden.append({"x": x[0].round(10).tolist(), **{h: float(p[h][0]) for h in HEADS}})
     (OUT_DIR / "golden.json").write_text(json.dumps(golden))
     print("\nСохранено:", OUT_DIR)
 

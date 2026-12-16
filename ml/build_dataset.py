@@ -138,7 +138,8 @@ def build_cycle(year: int) -> pd.DataFrame:
 def main() -> None:
     frames = [build_cycle(y) for y in CYCLES]
     df = pd.concat(frames, ignore_index=True)
-    df = df[(df["age"] >= 30) & (df["age"] <= 79)]
+    df = df[(df["age"] >= 20) & (df["age"] <= 79)]
+    # С 20 лет: вопросы о курении в NHANES задают взрослым; ССЗ-метка всё равно только с 40
     # Возраст 80+ в NHANES обрезан до 80 — такие люди уже отброшены выше
 
     # Обязательные признаки (без них человека не учитываем)
@@ -163,9 +164,14 @@ def main() -> None:
     diab_ok = (df["diab_dx"] == 0) & has_test
     df["undx_diab"] = np.where(diab_ok, undx.astype(float), np.nan)
 
+    # Метка 3: нарушение углеводного обмена без диагноза — преддиабет ИЛИ диабет
+    # (ADA: HbA1c ≥ 5.7 % или глюкоза натощак ≥ 100 мг/дл). Для молодых это главный ранний сигнал.
+    dys = (df["hba1c"] >= 5.7) | (df["glu"] >= 100)
+    df["dysgly"] = np.where(diab_ok, dys.astype(float), np.nan)
+
     keep = ["SEQN", "cycle", "age", "male", "sbp", "dbp", "bp_meds", "bmi", "height", "weight", "waist",
             "smoker", "diab_dx", "tc", "hdl", "fam_diab", "fam_chd", "hba1c", "glu",
-            "cvd10", "undx_diab"]
+            "cvd10", "undx_diab", "dysgly"]
     df = df[keep].reset_index(drop=True)
     df.to_csv(OUT, index=False)
 
@@ -174,6 +180,9 @@ def main() -> None:
     print(f"cvd10: n={len(c)}, событий={int(c.sum())} ({c.mean():.2%})")
     d = df["undx_diab"].dropna()
     print(f"undx_diab: n={len(d)}, случаев={int(d.sum())} ({d.mean():.2%})")
+    g = df["dysgly"].dropna()
+    print(f"dysgly: n={len(g)}, случаев={int(g.sum())} ({g.mean():.2%})")
+    print("dysgly по возрасту:", df.groupby(pd.cut(df["age"], [19, 29, 39, 49, 59, 69, 79]))["dysgly"].mean().round(3).to_dict())
     print("Доля пропусков:", df[["tc", "hdl", "waist", "fam_diab"]].isna().mean().round(3).to_dict())
     print("fam_diab=1 доля:", round(df["fam_diab"].mean(), 3), " fam_chd=1 доля:", round(df["fam_chd"].mean(), 3))
 

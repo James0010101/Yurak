@@ -2,11 +2,13 @@
  * lib/model.ts — нейросеть Yurak v2 прямо в браузере.
  *
  * Архитектура (обучена в ml/train.py на чистом NumPy):
- *   16 признаков → 32 (Swish) → 16 (Swish) → 2 головы (сигмоида), ансамбль из 5 сетей.
- *   Головы: cvd10 — риск смерти от ССЗ за 10 лет; undx_diab — недиагностированный диабет.
+ *   16 признаков → 32 (Swish) → 16 (Swish) → 3 головы (сигмоида), ансамбль из 5 сетей.
+ *   Головы: cvd10 — риск смерти от ССЗ за 10 лет (40–79 лет); undx_diab — недиагностированный диабет;
+ *   dysgly — недиагностированный преддиабет или диабет (обе — с 20 лет).
  * Данные человека никуда не отправляются: веса лежат в model.json, расчёт — локально.
  */
 import modelData from "./data/model.json";
+import type { Nicotine } from "./health";
 
 export type Person = {
   age: number;
@@ -25,6 +27,13 @@ export type Person = {
   famDiabetes: boolean | null; // диабет у родителей/братьев/сестёр; null = не знаю
   famHeart: boolean; // ранние болезни сердца у родственников (заметка для врача)
   priorCvd: boolean; // был инфаркт / инсульт
+  // Образ жизни — нужен для шкалы Life's Essential 8 (lib/health.ts), нейросеть их не видит
+  nicotine: Nicotine | null; // smoker = nicotine === "current"
+  secondhand: boolean; // дома курят в помещении
+  activityMin: number | null; // минут умеренной нагрузки в неделю
+  sleepH: number | null; // часов сна за ночь
+  hba1c: number | null; // %, необязательно
+  lipidMeds: boolean; // таблетки от холестерина
 };
 
 type Net = { W: number[][][]; b: number[][]; Wh: Record<string, number[]>; bh: Record<string, number> };
@@ -39,7 +48,7 @@ type Model = {
 };
 const M = modelData as unknown as Model;
 
-export const HEADS = ["cvd10", "undx_diab"] as const;
+export const HEADS = ["cvd10", "undx_diab", "dysgly"] as const;
 export type Head = (typeof HEADS)[number];
 export const AGE_RANGE = M.age_range as Record<Head, [number, number]>;
 export const FEATURES = M.features;
@@ -161,6 +170,11 @@ export function diabetesProb(p: Person): number {
   return prob(encode(rawFeatures(p)), "undx_diab");
 }
 
+/** Вероятность преддиабета или диабета, о котором человек не знает (HbA1c ≥ 5.7 % или глюкоза натощак ≥ 5.6). */
+export function dysglyProb(p: Person): number {
+  return prob(encode(rawFeatures(p)), "dysgly");
+}
+
 /** «Здоровый ровесник»: тот же возраст и пол, оптимальные показатели. База для сравнения и объяснений. */
 export function healthyTwin(p: Person): Person {
   const h = 172 * (p.male ? 1 : 0.94);
@@ -203,7 +217,7 @@ export function explain(p: Person, head: Head, steps = 32): { group: FactorGroup
   }
   const contrib = x.map((v, i) => (v - base[i]) * avg[i]);
   const totalLogit = contrib.reduce((s, v) => s + v, 0);
-  const risk = (pp: Person) => (head === "cvd10" ? cvdRisk(pp) : diabetesProb(pp));
+  const risk = (pp: Person) => (head === "cvd10" ? cvdRisk(pp) : prob(encode(rawFeatures(pp)), head));
   const totalRisk = (risk(p) - risk(healthyTwin(p))) * 100;
   const byGroup = new Map<FactorGroup, number>();
   contrib.forEach((c, i) => {

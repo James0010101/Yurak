@@ -31,7 +31,7 @@ def main():
     rng = np.random.default_rng(7)
     fold = rng.integers(0, 5, len(df))
     oof = {k: np.full(len(df), np.nan) for k in
-           ["nn_cvd10", "lr_cvd10", "nn_undx_diab", "lr_undx_diab", "nn_nolab_cvd10", "lr_nolab_cvd10"]}
+           [f"{a}_{h}" for h in HEADS for a in ("nn", "lr")] + ["nn_nolab_cvd10", "lr_nolab_cvd10"]}
     for k in range(5):
         tr_all, te = df[fold != k], df[fold == k]
         va_mask = np.random.default_rng(k).random(len(tr_all)) < 0.15
@@ -42,7 +42,7 @@ def main():
                        {h: (~d[h].isna()).to_numpy(float) for h in HEADS})
         (Ytr, Mtr), (Yva, Mva) = T(tr), T(va)
         nets = [fit(Xtr, Ytr, Mtr, Xva, Yva, Mva, seed=s, augment=hide_optional,
-                    head_w={"cvd10": 2.0, "undx_diab": 1.0})[0] for s in (1, 2, 3)]
+                    head_w={"cvd10": 2.0, "undx_diab": 1.0, "dysgly": 0.5})[0] for s in (1, 2, 3)]
         P, Pn = ensemble_predict(nets, Xte), ensemble_predict(nets, hide_all_labs(Xte))
         idx = np.where(fold == k)[0]
         for h in HEADS:
@@ -74,6 +74,11 @@ def main():
         if h == "cvd10":
             res["nn_nolab_minus_dagostino_bmi_ci95"] = paired_auc_diff(
                 y, cands["neural_net_without_labs"], cands["dagostino_2008_bmi"], n=500)
+        if h != "cvd10":
+            young = (df["age"].to_numpy()[m] < 40)
+            res["age_20_39"] = {"n": int(young.sum()), "events": int(y[young].sum()),
+                                "neural_net_auc": round(float(roc_auc_score(y[young], cands["neural_net"][young])), 4),
+                                "logistic_regression_auc": round(float(roc_auc_score(y[young], cands["logistic_regression"][young])), 4)}
         out[h] = res
         print(h, json.dumps(res, indent=1, ensure_ascii=False))
     (ROOT / "models" / "v2" / "cv_metrics.json").write_text(json.dumps(out, indent=2, ensure_ascii=False))

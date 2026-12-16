@@ -8,14 +8,16 @@ import { steps } from "../lib/advice";
 const base: Person = {
   age: 52, male: true, sbp: 142, dbp: 88, bpMeds: false, heightCm: 176, weightKg: 84, waistCm: null,
   smoker: true, diabetes: false, tcMgdl: 225, hdlMgdl: 45, glucoseMgdl: null, famDiabetes: null,
+  nicotine: "current", secondhand: false, activityMin: null, sleepH: null, hba1c: null, lipidMeds: false,
   famHeart: false, priorCvd: false,
 };
 
 describe("нейросеть = Python", () => {
   it("совпадает на эталонных векторах", () => {
-    for (const g of golden as { x: number[]; cvd10: number; undx_diab: number }[]) {
+    for (const g of golden as { x: number[]; cvd10: number; undx_diab: number; dysgly: number }[]) {
       expect(prob(g.x, "cvd10")).toBeCloseTo(g.cvd10, 6);
       expect(prob(g.x, "undx_diab")).toBeCloseTo(g.undx_diab, 6);
+      expect(prob(g.x, "dysgly")).toBeCloseTo(g.dysgly, 6);
     }
   });
 });

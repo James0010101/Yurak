@@ -20,6 +20,7 @@ export function Header() {
   const path = usePathname();
   const nav = [
     { href: "/", key: "nav_check" as const },
+    { href: "/learn/", key: "nav_learn" as const },
     { href: "/method/", key: "nav_method" as const },
     { href: "/privacy/", key: "nav_privacy" as const },
   ];

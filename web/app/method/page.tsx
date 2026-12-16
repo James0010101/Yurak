@@ -10,6 +10,7 @@ export default function Method() {
   const rows = [
     { name: t("m_q_cvd"), nn: cv.cvd10.neural_net, lr: cv.cvd10.logistic_regression, ref: cv.cvd10.dagostino_2008_bmi, age: cv.cvd10.age_only, n: cv.cvd10.n, e: cv.cvd10.events },
     { name: t("m_q_diab"), nn: cv.undx_diab.neural_net, lr: cv.undx_diab.logistic_regression, ref: null, age: cv.undx_diab.age_only, n: cv.undx_diab.n, e: cv.undx_diab.events },
+    { name: t("m_q_pre"), nn: cv.dysgly.neural_net, lr: cv.dysgly.logistic_regression, ref: null, age: cv.dysgly.age_only, n: cv.dysgly.n, e: cv.dysgly.events },
   ];
   return (
     <article className="wrap page prose">
@@ -42,16 +43,20 @@ export default function Method() {
         </table>
       </div>
       <p className="small">{t("m_q_note")}</p>
+      <p className="small">{t("m_youngq", { d: f(cv.undx_diab.age_20_39.neural_net_auc), g: f(cv.dysgly.age_20_39.neural_net_auc) })}</p>
 
       <h2><span className="sec-n">04</span> {t("m_recal_t")}</h2>
       <p>{t("m_recal")}</p>
 
-      <h2><span className="sec-n">05</span> {t("m_limits_t")}</h2>
+      <h2><span className="sec-n">05</span> {t("m_young_t")}</h2>
+      <p>{t("m_young")}</p>
+
+      <h2><span className="sec-n">06</span> {t("m_limits_t")}</h2>
       <p>{t("m_limits")}</p>
 
       <p className="small sources">
         NHANES 1999–2018 & NCHS Linked Mortality Files 2019 (CDC) · WHO Global Health Estimates 2000–2023 · WHO GHO / NCD-RisC ·
-        D&apos;Agostino RB et al., Circulation 2008;117:743–753 · Neter JE et al., Hypertension 2003;42:878–884 · ESC SCORE (2016)
+        D&apos;Agostino RB et al., Circulation 2008;117:743–753 · Neter JE et al., Hypertension 2003;42:878–884 · ESC SCORE (2016) · Lloyd-Jones DM et al., Circulation 2022;146:e18–e43 (Life's Essential 8) · Lloyd-Jones DM et al., Circulation 2006;113:791–798 · ESC 2024 Hypertension Guidelines
       </p>
     </article>
   );

@@ -2,6 +2,8 @@
  * lib/i18n.ts — три языка: узбекский (латиница), русский, английский.
  * Ключи одинаковые во всех языках (это проверяет тест).
  */
+import { EXTRA } from "./i18n_extra";
+
 export type Lang = "uz" | "ru" | "en";
 export const LANGS: Lang[] = ["uz", "ru", "en"];
 export const LANG_LABEL: Record<Lang, string> = { uz: "Oʻzbekcha", ru: "Русский", en: "English" };
@@ -10,7 +12,7 @@ const ru = {
   tagline: "Проверка сердца за 2 минуты",
   hero_title: "Узнайте риск для сердца — до того, как он станет диагнозом",
   hero_lead:
-    "Ответьте на несколько вопросов. Анализы крови не обязательны. Расчёт идёт прямо в вашем телефоне — данные никуда не отправляются.",
+    "Ответьте на несколько вопросов — подходит всем от 18 лет. Анализы крови не обязательны. Расчёт идёт прямо в вашем телефоне — данные никуда не отправляются.",
   start: "Начать проверку",
   nav_check: "Проверка",
   nav_method: "Как это работает",
@@ -122,10 +124,10 @@ const ru = {
   m_lead: "Каждое число на экране либо посчитано моделью, либо взято из открытого источника. Здесь — откуда что.",
   m_data_t: "Данные",
   m_data:
-    "Нейросеть обучена на открытых данных NHANES (Центры по контролю заболеваний США, 1999–2018): {n_cvd} человек 40–79 лет с наблюдением за смертностью 10+ лет и {n_diab} человек с анализом HbA1c. Своих данных из Узбекистана в открытом доступе нет — поэтому модель перекалибрована (см. ниже).",
+    "Нейросеть обучена на открытых данных NHANES (Центры по контролю заболеваний США, 1999–2018): {n_cvd} человек 40–79 лет с наблюдением за смертностью 10+ лет и {n_diab} человек 20–79 лет с анализом HbA1c или глюкозы. Своих данных из Узбекистана в открытом доступе нет — поэтому модель перекалибрована (см. ниже).",
   m_model_t: "Нейросеть",
   m_model:
-    "Своя сеть на чистом NumPy: 16 признаков → 32 → 16 → две «головы». Ансамбль из 5 сетей. При обучении случайно скрывались анализы — поэтому она умеет работать без них.",
+    "Своя сеть на чистом NumPy: 16 признаков → 32 → 16 → три «головы»: смерть от ССЗ, скрытый диабет, скрытый преддиабет или диабет. Ансамбль из 5 сетей. При обучении случайно скрывались анализы — поэтому она умеет работать без них.",
   m_quality_t: "Качество (5-кратная перекрёстная проверка, ROC-AUC)",
   m_q_head: "Задача",
   m_q_nn: "Нейросеть Yurak",
@@ -144,7 +146,7 @@ const ru = {
     "Обучающая когорта — США; пересчёт по смертности — приближение, а не проверка на людях из Узбекистана. Исход — смерть от ССЗ, а не любой инфаркт. Блок диабета не перекалиброван. Это скрининг, не диагноз.",
   p_title: "Приватность",
   p_text:
-    "Yurak не имеет сервера с вашими данными. Модель загружается в браузер один раз, расчёт идёт на вашем устройстве. Мы не собираем имена, телефоны и ответы. Ответы хранятся только в памяти вкладки и исчезают при её закрытии.",
+    "Yurak не имеет сервера с вашими данными. Модель загружается в браузер один раз, расчёт идёт на вашем устройстве. Мы не собираем имена, телефоны и ответы. Ответы хранятся только в памяти вкладки и исчезают при её закрытии. Если вы сами нажмёте «Сохранить на этом телефоне», краткий итог (дата, давление, ИМТ, оценки) записывается в память браузера на этом устройстве — его можно удалить кнопкой «Удалить всё» на главной.",
   source_code: "Исходный код",
 };
 
@@ -154,7 +156,7 @@ const uz: Dict = {
   tagline: "2 daqiqada yurak tekshiruvi",
   hero_title: "Yurak xavfini tashxisga aylanmasidan oldin bilib oling",
   hero_lead:
-    "Bir nechta savolga javob bering. Qon tahlili shart emas. Hisob-kitob telefoningizning oʻzida bajariladi — maʼlumotlar hech qayerga yuborilmaydi.",
+    "Bir nechta savolga javob bering — 18 yoshdan hamma uchun. Qon tahlili shart emas. Hisob-kitob telefoningizning oʻzida bajariladi — maʼlumotlar hech qayerga yuborilmaydi.",
   start: "Tekshiruvni boshlash",
   nav_check: "Tekshiruv",
   nav_method: "Qanday ishlaydi",
@@ -266,10 +268,10 @@ const uz: Dict = {
   m_lead: "Ekrandagi har bir raqam yo model tomonidan hisoblangan, yo ochiq manbadan olingan. Bu yerda — qayerdan nima.",
   m_data_t: "Maʼlumotlar",
   m_data:
-    "Neyrotarmoq NHANES ochiq maʼlumotlarida oʻqitilgan (AQSh Kasalliklarni nazorat qilish markazlari, 1999–2018): 10+ yillik oʻlim kuzatuvi bilan 40–79 yoshdagi {n_cvd} kishi va HbA1c tahlili bilan {n_diab} kishi. Oʻzbekiston boʻyicha ochiq individual maʼlumotlar yoʻq — shuning uchun model qayta kalibrlangan (pastga qarang).",
+    "Neyrotarmoq NHANES ochiq maʼlumotlarida oʻqitilgan (AQSh Kasalliklarni nazorat qilish markazlari, 1999–2018): 10+ yillik oʻlim kuzatuvi bilan 40–79 yoshdagi {n_cvd} kishi va HbA1c tahlili bilan 20–79 yoshdagi {n_diab} kishi. Oʻzbekiston boʻyicha ochiq individual maʼlumotlar yoʻq — shuning uchun model qayta kalibrlangan (pastga qarang).",
   m_model_t: "Neyrotarmoq",
   m_model:
-    "Sof NumPy’da yozilgan tarmoq: 16 belgi → 32 → 16 → ikki «bosh». 5 ta tarmoq ansambli. Oʻqitishda tahlillar tasodifan yashirilgan — shuning uchun u tahlilsiz ham ishlay oladi.",
+    "Sof NumPy’da yozilgan tarmoq: 16 belgi → 32 → 16 → uchta «bosh»: YuQT dan oʻlim, yashirin diabet, yashirin prediabet yoki diabet. 5 ta tarmoq ansambli. Oʻqitishda tahlillar tasodifan yashirilgan — shuning uchun u tahlilsiz ham ishlay oladi.",
   m_quality_t: "Sifat (5 karrali kesishgan tekshiruv, ROC-AUC)",
   m_q_head: "Vazifa",
   m_q_nn: "Yurak neyrotarmogʻi",
@@ -288,7 +290,7 @@ const uz: Dict = {
     "Oʻqitish kogortasi — AQSh; oʻlim boʻyicha qayta hisoblash — taxminiy, Oʻzbekiston aholisida tekshirilmagan. Natija — YuQT dan oʻlim, har qanday infarkt emas. Diabet boʻlimi qayta kalibrlanmagan. Bu skrining, tashxis emas.",
   p_title: "Maxfiylik",
   p_text:
-    "Yurakda maʼlumotlaringiz saqlanadigan server yoʻq. Model brauzerga bir marta yuklanadi, hisob-kitob qurilmangizda bajariladi. Biz ism, telefon va javoblarni yigʻmaymiz. Javoblar faqat sahifa xotirasida saqlanadi va yopilganda yoʻqoladi.",
+    "Yurakda maʼlumotlaringiz saqlanadigan server yoʻq. Model brauzerga bir marta yuklanadi, hisob-kitob qurilmangizda bajariladi. Biz ism, telefon va javoblarni yigʻmaymiz. Javoblar faqat sahifa xotirasida saqlanadi va yopilganda yoʻqoladi. Agar oʻzingiz «Shu telefonda saqlash» tugmasini bossangiz, qisqa natija (sana, bosim, TMI, baholar) shu qurilmadagi brauzer xotirasiga yoziladi — uni bosh sahifadagi «Hammasini oʻchirish» tugmasi bilan oʻchirish mumkin.",
   source_code: "Manba kodi",
 };
 
@@ -296,7 +298,7 @@ const en: Dict = {
   tagline: "A heart check in 2 minutes",
   hero_title: "Know your heart risk before it becomes a diagnosis",
   hero_lead:
-    "Answer a few questions. Blood tests are optional. Everything is calculated on your phone — nothing is sent anywhere.",
+    "Answer a few questions — for everyone aged 18+. Blood tests are optional. Everything is calculated on your phone — nothing is sent anywhere.",
   start: "Start the check",
   nav_check: "Check",
   nav_method: "How it works",
@@ -407,10 +409,10 @@ const en: Dict = {
   m_lead: "Every number on screen is either computed by the model or taken from an open source. Here is where each comes from.",
   m_data_t: "Data",
   m_data:
-    "The neural network was trained on open NHANES data (US Centers for Disease Control, 1999–2018): {n_cvd} people aged 40–79 followed for death for 10+ years and {n_diab} people with an HbA1c test. No open individual-level data from Uzbekistan exists — so the model is recalibrated (see below).",
+    "The neural network was trained on open NHANES data (US Centers for Disease Control, 1999–2018): {n_cvd} people aged 40–79 followed for death for 10+ years and {n_diab} people aged 20–79 with an HbA1c or glucose test. No open individual-level data from Uzbekistan exists — so the model is recalibrated (see below).",
   m_model_t: "Neural network",
   m_model:
-    "Our own network in pure NumPy: 16 inputs → 32 → 16 → two heads. An ensemble of 5 networks. Lab values were randomly hidden during training — that is why it works without them.",
+    "Our own network in pure NumPy: 16 inputs → 32 → 16 → three heads: cardiovascular death, undiagnosed diabetes, undiagnosed prediabetes or diabetes. An ensemble of 5 networks. Lab values were randomly hidden during training — that is why it works without them.",
   m_quality_t: "Quality (5-fold cross-validation, ROC-AUC)",
   m_q_head: "Task",
   m_q_nn: "Yurak neural net",
@@ -429,12 +431,17 @@ const en: Dict = {
     "The training cohort is American; mortality-based recalibration is an approximation, not validation on people from Uzbekistan. The outcome is cardiovascular death, not any heart attack. The diabetes block is not recalibrated. This is screening, not diagnosis.",
   p_title: "Privacy",
   p_text:
-    "Yurak has no server holding your data. The model loads into your browser once and runs on your device. We collect no names, phone numbers or answers. Answers live only in the tab's memory and vanish when you close it.",
+    "Yurak has no server holding your data. The model loads into your browser once and runs on your device. We collect no names, phone numbers or answers. Answers live only in the tab's memory and vanish when you close it. If you press \"Save on this phone\" yourself, a short summary (date, blood pressure, BMI, scores) is written to this device's browser storage — you can erase it with \"Delete all\" on the home page.",
   source_code: "Source code",
 };
 
-export const DICT: Record<Lang, Dict> = { ru, uz, en };
-export type Key = keyof Dict;
+type Full = Dict & (typeof EXTRA)["ru"];
+export const DICT: Record<Lang, Full> = {
+  ru: { ...ru, ...EXTRA.ru },
+  uz: { ...uz, ...EXTRA.uz },
+  en: { ...en, ...EXTRA.en },
+};
+export type Key = keyof Full;
 
 export function tr(lang: Lang, key: Key, vars?: Record<string, string | number>): string {
   let s = DICT[lang][key] ?? DICT.ru[key] ?? key;
